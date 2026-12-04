@@ -20,7 +20,8 @@ como no Windows 7.
       (seta + círculo girando, 18 quadros, 33 ms) — animações com os
       tempos originais dos `.ani` do Windows 7
     - apelidos (`arrow`, `default`, `hand2`, `wait`, `xterm`, `progress`,
-      `dnd-move` etc.) como links para os principais
+      `dnd-move` etc.) apontando para os principais (no repositório, como
+      arquivos com o mesmo conteúdo; no zip, como links simbólicos)
   - `index.theme` — nome "Windows 7 Aero", com `Inherits=Adwaita` para os
     cursores que o Windows 7 não tem (ex.: agarrar) caírem para o Adwaita
     em vez de sumir.
