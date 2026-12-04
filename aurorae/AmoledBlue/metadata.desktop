@@ -1,0 +1,13 @@
+[Desktop Entry]
+Name=AmoledBlue
+Comment=AmoledBlue — decoração de janela Aurorae no estilo do print: barra de título preta pura com botões semáforo (minimizar, maximizar, fechar) à direita e título centralizado.
+X-KDE-ServiceTypes=KWin/Aurorae
+X-KDE-PluginInfo-Author=Francisco
+X-KDE-PluginInfo-Email=
+X-KDE-PluginInfo-Name=AmoledBlue
+X-KDE-PluginInfo-Version=1.0
+X-KDE-PluginInfo-Website=
+X-KDE-PluginInfo-Category=
+X-KDE-PluginInfo-Depends=
+X-KDE-PluginInfo-License=GPLv3
+X-KDE-PluginInfo-EnabledByDefault=true
