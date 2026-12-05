@@ -12,6 +12,7 @@ Os mesmos tons do tema AmoledBlue do Telegram, levados para o desktop.
 | `aurorae/` | Decoração de janela Aurorae: barra de título preta, título centralizado, botões semáforo à direita |
 | `cursors/` | Cursores originais do Windows 7 Aero, convertidos para Xcursor |
 | `konsole/` | Esquema de cores + perfil para o Konsole |
+| `gtk/` | Tema GTK para aplicativos GTK no Plasma (GTK 3, GTK 4 e GTK 2) |
 
 Cada pasta tem seu próprio `install.sh` (sem sudo), seu `README.md` com os
 detalhes e uma prévia em `preview.png`.
@@ -45,3 +46,5 @@ Dá para instalar só um tema ou todos — eles são independentes.
   como estavam no Windows 7. O conversor `build_cursors.py` é código
   original (GPLv3).
 - `konsole/`: esquema original (GPLv3).
+- `gtk/`: tema original (GPLv3); seletores conferidos contra o Adwaita
+  do GTK 3.24 (GNOME, LGPL).

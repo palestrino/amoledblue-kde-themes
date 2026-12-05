@@ -1,0 +1,158 @@
+# AmoledBlue — tema GTK 2 (para apps antigos, como o GIMP 2)
+# Versão 1.0 — 05/12/2026
+# Preto puro #000000, letras brancas #ffffff e acento azul #0a84ff.
+
+gtk-color-scheme = "bg_color:#000000\nfg_color:#ffffff\nbase_color:#000000\ntext_color:#ffffff\nselected_bg_color:#0a84ff\nselected_fg_color:#ffffff\ntooltip_bg_color:#1a1a1a\ntooltip_fg_color:#ffffff\nlink_color:#5eb2ff"
+
+style "default" {
+  GtkWidget::link-color = "#5eb2ff"
+  GtkWidget::visited-link-color = "#5eb2ff"
+  GtkWidget::focus-line-width = 1
+  GtkWidget::focus-padding = 1
+  GtkWidget::interior-focus = 1
+  GtkTreeView::grid-line-width = 1
+  GtkTreeView::grid-line-pattern = ""
+  GtkTreeView::tree-line-width = 1
+  GtkTreeView::tree-line-pattern = ""
+  GtkTreeView::horizontal-separator = 4
+  GtkTreeView::vertical-separator = 2
+  GtkMenu::horizontal-padding = 0
+  GtkMenu::vertical-padding = 4
+  GtkMenuBar::internal-padding = 0
+  GtkMenuItem::horizontal-padding = 12
+  GtkMenuItem::vertical-padding = 6
+  GtkButton::default-border = { 0, 0, 0, 0 }
+  GtkButton::default-outside-border = { 0, 0, 0, 0 }
+  GtkButton::inner-border = { 4, 4, 4, 4 }
+  GtkCheckButton::indicator-size = 16
+  GtkCheckMenuItem::indicator-size = 16
+  GtkRange::trough-border = 0
+  GtkRange::slider-width = 16
+  GtkRange::stepper-size = 0
+  GtkScrollbar::min-slider-length = 40
+  GtkNotebook::tab-overlap = 0
+
+  bg[NORMAL] = @bg_color
+  bg[PRELIGHT] = "#1a1a1a"
+  bg[ACTIVE] = "#0a84ff"
+  bg[SELECTED] = "#0a84ff"
+  bg[INSENSITIVE] = "#111111"
+
+  fg[NORMAL] = @fg_color
+  fg[PRELIGHT] = "#ffffff"
+  fg[ACTIVE] = "#ffffff"
+  fg[SELECTED] = "#ffffff"
+  fg[INSENSITIVE] = "#555555"
+
+  base[NORMAL] = @base_color
+  base[PRELIGHT] = "#1a1a1a"
+  base[ACTIVE] = "#0a84ff"
+  base[SELECTED] = "#0a84ff"
+  base[INSENSITIVE] = "#111111"
+
+  text[NORMAL] = @text_color
+  text[PRELIGHT] = "#ffffff"
+  text[ACTIVE] = "#ffffff"
+  text[SELECTED] = "#ffffff"
+  text[INSENSITIVE] = "#555555"
+
+  engine "pixmap" {
+    image {
+      function = BOX
+      state = NORMAL
+      file = "null.png"
+      border = { 0, 0, 0, 0 }
+      stretch = TRUE
+    }
+  }
+}
+
+style "button" = "default" {
+  bg[NORMAL] = "#1a1a1a"
+  bg[PRELIGHT] = "#1f1f1f"
+  bg[ACTIVE] = "#0a84ff"
+  bg[INSENSITIVE] = "#111111"
+  xthickness = 1
+  ythickness = 1
+}
+
+style "entry" = "default" {
+  bg[NORMAL] = "#1a1a1a"
+  bg[SELECTED] = "#0a84ff"
+  base[NORMAL] = "#1a1a1a"
+  base[SELECTED] = "#0a84ff"
+  xthickness = 1
+  ythickness = 1
+}
+
+style "menu" = "default" {
+  bg[NORMAL] = "#111111"
+  bg[PRELIGHT] = "#0a84ff"
+  bg[SELECTED] = "#0a84ff"
+  xthickness = 1
+  ythickness = 1
+}
+
+style "menubar" = "default" {
+  bg[NORMAL] = "#000000"
+  bg[PRELIGHT] = "#1a1a1a"
+}
+
+style "treeview" = "default" {
+  bg[NORMAL] = "#000000"
+  bg[SELECTED] = "#0a84ff"
+  base[NORMAL] = "#000000"
+  base[SELECTED] = "#0a84ff"
+}
+
+style "notebook" = "default" {
+  bg[NORMAL] = "#000000"
+  bg[ACTIVE] = "#141414"
+}
+
+style "tooltip" = "default" {
+  bg[NORMAL] = "#1a1a1a"
+  fg[NORMAL] = "#ffffff"
+  xthickness = 1
+  ythickness = 1
+}
+
+style "progressbar" = "default" {
+  bg[NORMAL] = "#1a1a1a"
+  bg[SELECTED] = "#0a84ff"
+  fg[PRELIGHT] = "#ffffff"
+  xthickness = 1
+  ythickness = 1
+}
+
+style "scrollbar" = "default" {
+  bg[NORMAL] = "#000000"
+  bg[PRELIGHT] = "#1a1a1a"
+  bg[ACTIVE] = "#0a84ff"
+}
+
+style "check" = "default" {
+  bg[NORMAL] = "#1a1a1a"
+  bg[SELECTED] = "#0a84ff"
+}
+
+class "GtkWidget" style "default"
+class "GtkButton" style "button"
+class "GtkEntry" style "entry"
+class "GtkMenu" style "menu"
+class "GtkMenuBar" style "menubar"
+class "GtkMenuItem" style "menu"
+class "GtkTreeView" style "treeview"
+class "GtkNotebook" style "notebook"
+class "GtkTooltips" style "tooltip"
+class "GtkProgressBar" style "progressbar"
+class "GtkVScrollbar" style "scrollbar"
+class "GtkHScrollbar" style "scrollbar"
+class "GtkCheckButton" style "check"
+class "GtkRadioButton" style "check"
+class "GtkComboBox" style "entry"
+class "GtkSpinButton" style "entry"
+
+widget_class "*<GtkMenuItem>*" style "menu"
+widget_class "*<GtkNotebook>*" style "notebook"
+widget_class "*<GtkTooltip>*" style "tooltip"

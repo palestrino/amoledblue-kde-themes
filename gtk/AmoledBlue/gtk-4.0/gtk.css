@@ -1,0 +1,363 @@
+/* ==========================================================================
+   AmoledBlue — tema GTK 4 para o KDE Plasma
+   Versão 1.0 — 05/12/2026
+   --------------------------------------------------------------------------
+   Preto puro #000000, letras brancas #ffffff e acento azul #0a84ff — a mesma
+   paleta dos temas AmoledBlue para Telegram, KDE Plasma e Heroic.
+
+   Observação: no GTK 4, apps com libadwaita ignoram o tema do sistema e
+   usam o próprio estilo — este arquivo vale para apps GTK 4 puros
+   (sem libadwaita). Apps libadwaita seguem o modo escuro do sistema
+   (gnome color-scheme prefer-dark) e o ~/.config/gtk-4.0/gtk.css do usuário.
+
+   Seletores: os nós do GTK 4 (window, headerbar, listview, gridview,
+   dropdown, columnview, checkbutton) — sem treeview/menu/menubar, que
+   não existem mais no GTK 4.
+   ========================================================================== */
+
+@define-color theme_bg_color #000000;
+@define-color theme_fg_color #ffffff;
+@define-color theme_base_color #000000;
+@define-color theme_text_color #ffffff;
+@define-color theme_selected_bg_color #0a84ff;
+@define-color theme_selected_fg_color #ffffff;
+@define-color theme_unfocused_bg_color #000000;
+@define-color theme_unfocused_fg_color #999999;
+@define-color theme_unfocused_base_color #000000;
+@define-color theme_unfocused_text_color #999999;
+@define-color theme_unfocused_selected_bg_color #084a8a;
+@define-color theme_unfocused_selected_fg_color #ffffff;
+@define-color insensitive_bg_color #000000;
+@define-color insensitive_fg_color #555555;
+@define-color insensitive_base_color #000000;
+@define-color borders #262626;
+@define-color warning_color #ff9f0a;
+@define-color error_color #ff453a;
+@define-color success_color #30d158;
+
+* {
+  outline-color: alpha(#0a84ff, 0.6);
+  outline-style: solid;
+  outline-offset: -2px;
+  outline-width: 1px;
+  -gtk-secondary-caret-color: #5eb2ff;
+}
+
+*:disabled { -gtk-icon-effect: dim; }
+
+window, .background {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+window:backdrop, .background:backdrop {
+  background-color: #000000;
+  color: #999999;
+}
+
+decoration {
+  border-radius: 8px 8px 0 0;
+  box-shadow: 0 0 0 1px #262626, 0 8px 24px rgba(0, 0, 0, 0.8);
+}
+
+label { color: #ffffff; }
+label:disabled { color: #555555; }
+
+/* ---- Barra de título ---- */
+headerbar, .titlebar {
+  background-color: #111111;
+  color: #ffffff;
+  border-bottom: 1px solid #262626;
+  min-height: 40px;
+  padding: 0 8px;
+}
+
+headerbar:backdrop, .titlebar:backdrop {
+  background-color: #000000;
+  color: #999999;
+}
+
+headerbar .title { color: #ffffff; font-weight: bold; }
+headerbar .subtitle { color: #999999; }
+
+headerbar button.titlebutton {
+  background-color: transparent;
+  border-color: transparent;
+  color: #999999;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+}
+
+headerbar button.titlebutton:hover { background-color: #1f1f1f; color: #ffffff; }
+headerbar button.titlebutton.close:hover { background-color: #ff453a; color: #ffffff; }
+
+/* ---- Botões ---- */
+button {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  border: 1px solid #262626;
+  border-radius: 6px;
+  padding: 6px 12px;
+  min-height: 28px;
+}
+
+button:hover { background-color: #1f1f1f; }
+button:active, button:checked { background-color: #0a84ff; border-color: #0a84ff; color: #ffffff; }
+button:disabled { background-color: #111111; color: #555555; }
+button:backdrop { color: #999999; }
+
+button.flat { background-color: transparent; border-color: transparent; }
+button.flat:hover { background-color: #1a1a1a; }
+button.flat:active, button.flat:checked { background-color: #0a84ff; color: #ffffff; }
+button.image-button { padding: 6px; min-width: 28px; }
+
+button.suggested-action { background-color: #0a84ff; border-color: #0a84ff; color: #ffffff; }
+button.suggested-action:hover { background-color: #5eb2ff; border-color: #5eb2ff; }
+button.suggested-action:active { background-color: #084a8a; border-color: #084a8a; }
+
+button.destructive-action { background-color: #ff453a; border-color: #ff453a; color: #ffffff; }
+button.destructive-action:hover { background-color: #ff6b61; border-color: #ff6b61; }
+
+button.link { color: #5eb2ff; background-color: transparent; border-color: transparent; }
+
+/* ---- Entradas de texto ---- */
+entry, text {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  border: 1px solid #262626;
+  border-radius: 6px;
+  padding: 6px 8px;
+  caret-color: #0a84ff;
+}
+
+entry:focus { border-color: #0a84ff; }
+entry:disabled { background-color: #111111; color: #555555; }
+
+entry selection { background-color: #0a84ff; color: #ffffff; }
+entry.error { border-color: #ff453a; }
+entry.warning { border-color: #ff9f0a; }
+
+spinbutton entry { border-radius: 6px 0 0 6px; }
+spinbutton button { border-radius: 0; min-width: 28px; }
+spinbutton button:last-child { border-radius: 0 6px 6px 0; }
+
+/* ---- Listas (GTK 4: listview / gridview / columnview) ---- */
+listview, gridview, columnview {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+listview row, gridview child, columnview row { background-color: #000000; color: #ffffff; }
+listview row:hover, gridview child:hover, columnview row:hover { background-color: #141414; }
+
+listview row:selected, gridview child:selected, columnview row:selected {
+  background-color: #0a84ff;
+  color: #ffffff;
+}
+
+list row { background-color: #000000; color: #ffffff; padding: 6px; }
+list row:hover { background-color: #141414; }
+list row:selected { background-color: #0a84ff; color: #ffffff; }
+row:selected { background-color: #0a84ff; color: #ffffff; }
+
+textview { background-color: #000000; color: #ffffff; }
+textview text { background-color: #000000; color: #ffffff; caret-color: #0a84ff; }
+textview text selection { background-color: #0a84ff; color: #ffffff; }
+
+scrolledwindow, viewport { background-color: #000000; }
+
+/* ---- Dropdown ---- */
+dropdown > button {
+  background-color: #1a1a1a;
+  border: 1px solid #262626;
+  border-radius: 6px;
+  color: #ffffff;
+}
+
+dropdown > button:hover { background-color: #1f1f1f; }
+dropdown arrow { color: #999999; }
+
+dropdown popover { background-color: #111111; border: 1px solid #262626; }
+dropdown listview row:selected { background-color: #0a84ff; color: #ffffff; }
+
+/* ---- Abas ---- */
+notebook > header {
+  background-color: #000000;
+  border-bottom: 1px solid #262626;
+}
+
+notebook > header > tabs > tab {
+  background-color: #000000;
+  color: #999999;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+}
+
+notebook > header > tabs > tab:hover { color: #ffffff; background-color: #111111; }
+
+notebook > header > tabs > tab:checked {
+  background-color: #141414;
+  color: #ffffff;
+  border-color: #262626;
+}
+
+notebook > stack { background-color: #000000; }
+
+/* ---- Popover e menus ---- */
+popover {
+  background-color: #111111;
+  border: 1px solid #262626;
+  color: #ffffff;
+  padding: 8px;
+}
+
+popover modelbutton { color: #ffffff; padding: 6px 12px; border-radius: 4px; }
+popover modelbutton:hover { background-color: #0a84ff; color: #ffffff; }
+popover modelbutton:disabled { color: #555555; }
+
+/* ---- Barras de rolagem ---- */
+scrollbar { background-color: transparent; }
+
+scrollbar slider {
+  background-color: rgba(255, 255, 255, 0.24);
+  border-radius: 8px;
+  min-width: 8px;
+  min-height: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+scrollbar slider:hover { background-color: rgba(255, 255, 255, 0.4); }
+scrollbar slider:active { background-color: #0a84ff; }
+scrollbar.vertical slider { min-height: 40px; }
+scrollbar.horizontal slider { min-width: 40px; }
+
+/* ---- Interruptor ---- */
+switch {
+  background-color: #1a1a1a;
+  border: 1px solid #262626;
+  border-radius: 14px;
+  min-width: 48px;
+  min-height: 28px;
+  padding: 0;
+}
+
+switch:checked { background-color: #0a84ff; border-color: #0a84ff; }
+switch:disabled { background-color: #111111; }
+
+switch slider {
+  background-color: #ffffff;
+  border-radius: 50%;
+  min-width: 20px;
+  min-height: 20px;
+  margin: 2px;
+}
+
+switch:disabled slider { background-color: #555555; }
+
+/* ---- Slider ---- */
+scale trough {
+  background-color: #1a1a1a;
+  border: 1px solid #262626;
+  border-radius: 3px;
+  min-height: 6px;
+  min-width: 6px;
+}
+
+scale highlight { background-color: #0a84ff; border-radius: 3px; }
+scale fill { background-color: #084a8a; }
+
+scale slider {
+  background-color: #ffffff;
+  border: 1px solid #262626;
+  border-radius: 50%;
+  min-width: 16px;
+  min-height: 16px;
+}
+
+scale slider:hover { border-color: #0a84ff; }
+scale slider:active { background-color: #0a84ff; border-color: #0a84ff; }
+scale slider:disabled { background-color: #555555; }
+
+/* ---- Checkbox e rádio ---- */
+check, radio {
+  min-width: 16px;
+  min-height: 16px;
+  border: 1px solid #555555;
+  background-color: #1a1a1a;
+}
+
+check { border-radius: 3px; }
+radio { border-radius: 50%; }
+check:hover, radio:hover { border-color: #999999; }
+
+check:checked, radio:checked {
+  background-color: #0a84ff;
+  border-color: #0a84ff;
+  color: #ffffff;
+  -gtk-icon-source: -gtk-icontheme("object-select-symbolic");
+}
+
+check:disabled, radio:disabled { background-color: #111111; border-color: #262626; }
+
+/* ---- Barra de progresso ---- */
+progressbar trough {
+  background-color: #1a1a1a;
+  border-radius: 3px;
+  min-height: 6px;
+  min-width: 6px;
+}
+
+progressbar progress {
+  background-color: #0a84ff;
+  border-radius: 3px;
+  min-height: 6px;
+  min-width: 6px;
+}
+
+/* ---- Levelbar ---- */
+levelbar block {
+  background-color: #1a1a1a;
+  border: 1px solid #262626;
+  min-height: 6px;
+  min-width: 24px;
+}
+
+levelbar block:not(.empty) { background-color: #0a84ff; border-color: #0a84ff; }
+levelbar block.low { background-color: #ff9f0a; border-color: #ff9f0a; }
+levelbar block.high, levelbar block.full { background-color: #30d158; border-color: #30d158; }
+
+/* ---- Tooltip ---- */
+tooltip {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  border: 1px solid #262626;
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+
+/* ---- Barra lateral ---- */
+.sidebar { background-color: #000000; color: #ffffff; }
+.sidebar list { background-color: #000000; }
+.sidebar row:selected { background-color: #0a84ff; color: #ffffff; }
+
+/* ---- Infobar ---- */
+infobar { background-color: #111111; color: #ffffff; border-bottom: 1px solid #262626; }
+infobar.info { background-color: #0a84ff; color: #ffffff; }
+infobar.warning { background-color: #ff9f0a; color: #000000; }
+infobar.error { background-color: #ff453a; color: #ffffff; }
+
+spinner { color: #0a84ff; }
+
+separator { background-color: #262626; min-width: 1px; min-height: 1px; }
+frame { border: 1px solid #262626; border-radius: 6px; }
+
+searchbar { background-color: #111111; border-bottom: 1px solid #262626; color: #ffffff; }
+actionbar { background-color: #111111; border-top: 1px solid #262626; color: #ffffff; padding: 6px; }
+
+calendar { background-color: #000000; color: #ffffff; border: 1px solid #262626; }
+calendar:selected { background-color: #0a84ff; color: #ffffff; }
+calendar.header { background-color: #111111; color: #ffffff; }
